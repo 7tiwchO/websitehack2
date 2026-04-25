@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carthago IQ — Intelligence Platform | University of Carthage</title>
+    <meta name="description" content="AI-powered intelligence platform transforming 30+ institutions into one unified nervous system for the University of Carthage.">
+    <meta name="theme-color" content="#0a0e1a">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#3b82f6"/>
+                                <stop offset="100%" style="stop-color:#8b5cf6"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="28" height="28" rx="8" fill="url(#logoGrad)"/>
+                        <path d="M8 14C8 10.686 10.686 8 14 8C17.314 8 20 10.686 20 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="14" cy="14" r="2" fill="white"/>
+                        <path d="M14 16V20" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M10 18L14 20L18 18" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">Carthago IQ</span>
+                    <span class="logo-sub">Intelligence Platform</span>
+                </div>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                <i data-lucide="panel-left-close" class="icon-open"></i>
+                <i data-lucide="panel-left-open" class="icon-closed"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <span class="nav-label">Overview</span>
+                <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>HQ Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="institution" id="nav-institution">
+                    <i data-lucide="building-2"></i>
+                    <span>Institution</span>
+                </a>
+            </div>
+            <div class="nav-section">
+                <span class="nav-label">Analytics</span>
+                <a href="#" class="nav-item" data-page="forecasts" id="nav-forecasts">
+                    <i data-lucide="trending-up"></i>
+                    <span>Forecasts</span>
+                </a>
+                <a href="#" class="nav-item" data-page="alerts" id="nav-alerts">
+                    <i data-lucide="bell-ring"></i>
+                    <span>Alerts</span>
+                    <span class="nav-badge">7</span>
+                </a>
+            </div>
+            <div class="nav-section">
+                <span class="nav-label">Tools</span>
+                <a href="#" class="nav-item" data-page="reports" id="nav-reports">
+                    <i data-lucide="file-text"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="#" class="nav-item" data-page="assistant" id="nav-assistant">
+                    <i data-lucide="bot"></i>
+                    <span>AI Assistant</span>
+                    <span class="nav-badge ai">AI</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">RC</div>
+                <div class="user-details">
+                    <span class="user-name">Rector's Office</span>
+                    <span class="user-role">University of Carthage</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Header Bar -->
+        <header class="top-header" id="topHeader">
+            <div class="header-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div class="breadcrumb" id="breadcrumb">
+                    <span class="breadcrumb-item">Carthago IQ</span>
+                    <i data-lucide="chevron-right" class="breadcrumb-sep"></i>
+                    <span class="breadcrumb-current" id="breadcrumbCurrent">HQ Dashboard</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="search-box" id="searchBox">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search institutions, KPIs..." id="globalSearch">
+                </div>
+                <button class="header-btn" id="notifBtn" aria-label="Notifications">
+                    <i data-lucide="bell"></i>
+                    <span class="notif-dot"></span>
+                </button>
+                <div class="header-divider"></div>
+                <div class="system-status">
+                    <span class="status-dot online"></span>
+                    <span class="status-text">Live</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Container -->
+        <div class="page-container" id="pageContainer">
+            <!-- Pages will be injected here by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="data.js"></script>
+    <script src="charts.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
